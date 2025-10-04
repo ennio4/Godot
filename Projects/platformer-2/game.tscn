@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3 uid="uid://ue3a1mfbrx1d"]
+
+[ext_resource type="PackedScene" uid="uid://dk8uf1u2ltmt" path="res://objects/player/player.tscn" id="1_e2o6t"]
+[ext_resource type="PackedScene" uid="uid://cpw1tig4tuuny" path="res://objects/terrain/terrain1.tscn" id="2_e2o6t"]
+[ext_resource type="PackedScene" uid="uid://b84xk4vumul5d" path="res://objects/enemy/enemy.tscn" id="3_feb5d"]
+
+[node name="Game" type="Node"]
+
+[node name="Terrain" type="Node2D" parent="."]
+
+[node name="Terrain1" parent="Terrain" instance=ExtResource("2_e2o6t")]
+
+[node name="Player" parent="." instance=ExtResource("1_e2o6t")]
+
+[node name="Enemy" parent="." instance=ExtResource("3_feb5d")]
+
+[connection signal="player_position" from="Player" to="Enemy" method="_on_player_position"]

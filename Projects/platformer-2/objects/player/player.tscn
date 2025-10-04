@@ -1,0 +1,71 @@
+[gd_scene load_steps=12 format=3 uid="uid://dk8uf1u2ltmt"]
+
+[ext_resource type="Script" uid="uid://ykqa5wq7lymi" path="res://objects/player/player.gd" id="1_b26j0"]
+[ext_resource type="Texture2D" uid="uid://cskmjhedlkwg2" path="res://art/player/player_idle/player_idle_1.png" id="1_dw050"]
+[ext_resource type="Texture2D" uid="uid://do8lm5qime46f" path="res://art/player/player_idle/player_idle_2.png" id="2_b26j0"]
+[ext_resource type="Texture2D" uid="uid://cig3kummd8toe" path="res://art/player/player_idle/player_idle_3.png" id="3_n7ghd"]
+[ext_resource type="Texture2D" uid="uid://4g70sh7y1bi6" path="res://art/player/player_idle/player_idle_4.png" id="4_nvl01"]
+[ext_resource type="Texture2D" uid="uid://b5ipify5skxb0" path="res://art/player/player_walk_left/player_walk_1.png" id="5_ivps1"]
+[ext_resource type="Texture2D" uid="uid://b0qe4sv2l71ia" path="res://art/player/player_walk_left/player_walk_2.png" id="6_urp6f"]
+[ext_resource type="Texture2D" uid="uid://rybghl165tpa" path="res://art/player/player_walk_left/player_walk_3.png" id="7_bwjto"]
+[ext_resource type="Texture2D" uid="uid://yo0ohb4se1pb" path="res://art/player/player_walk_left/player_walk_4.png" id="8_606se"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_u1c27"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_dw050")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_b26j0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_n7ghd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_nvl01")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_ivps1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_urp6f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_bwjto")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_606se")
+}],
+"loop": true,
+"name": &"walk_left",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_op7ga"]
+size = Vector2(30.5, 59)
+
+[node name="Player" type="CharacterBody2D"]
+script = ExtResource("1_b26j0")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(512, -64)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_u1c27")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(507.5, -60)
+scale = Vector2(2, 2)
+shape = SubResource("RectangleShape2D_op7ga")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(508, -69)
+zoom = Vector2(0.5, 0.5)
+position_smoothing_enabled = true
+position_smoothing_speed = 10.0
